@@ -1,0 +1,1 @@
+Gold layer: aggregates and star schema for reporting.
