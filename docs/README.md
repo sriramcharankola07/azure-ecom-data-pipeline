@@ -1,1 +1,1 @@
-Documentation: data dictionary, setup guide and design decisions.
+Documentation: architecture diagrams, runbooks, data dictionary and setup guide.
