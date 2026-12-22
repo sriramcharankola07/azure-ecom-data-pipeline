@@ -1,1 +1,1 @@
-Project documentation and architecture diagrams.
+Documentation: data dictionary, setup guide and design decisions.
