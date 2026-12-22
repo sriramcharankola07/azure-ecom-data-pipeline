@@ -1,1 +1,1 @@
-Project documentation: architecture diagrams and runbooks.
+Documentation: architecture diagrams, runbooks, data dictionary and setup guide.
