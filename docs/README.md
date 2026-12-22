@@ -1,1 +1,1 @@
-Project documentation and architecture diagrams.
+Project documentation: architecture diagrams and runbooks.
