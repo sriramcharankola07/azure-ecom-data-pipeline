@@ -3,7 +3,7 @@ Source
 System: e-commerce order system (simulated), daily CSV extract
 File pattern: sales_day_<n>.csv, one file per business day, UTF-8, comma-separated, header row
 Arrival: ADLS ecom/retail_sales/landing/ (manual upload first, Azure Data Factory later)
-Volume: ~200,000 rows per file (~12-16 MB)
+Volume: ~200,000 rows per file (~12-16 MB).
 Business key: sale_id (one sale per id; the same id can arrive again as an update or cancellation)
 Columns
 Column	Source type	Target type (silver)	Nullable	Description	Example
