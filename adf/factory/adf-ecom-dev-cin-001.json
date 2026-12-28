@@ -1,0 +1,16 @@
+{
+	"name": "adf-ecom-dev-cin-001",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "c1627d5a-aa22-4eb1-b0d1-c3c625190e2c",
+		"tenantId": "ba7e70d5-69ad-4de9-be4a-675b1dd9eaca"
+	}
+}

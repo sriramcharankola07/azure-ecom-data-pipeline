@@ -1,0 +1,25 @@
+{
+	"name": "tr_sales_file_arrived",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "pl_ecom_daily",
+					"type": "PipelineReference"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/ecom/blobs/retail_sales/landing/sales/",
+			"blobPathEndsWith": ".csv",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/17d435bb-81e4-4c22-a432-d3fdea28050a/resourceGroups/rg-ecom-dev-cin-001/providers/Microsoft.Storage/storageAccounts/stecomdevcin001",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}
