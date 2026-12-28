@@ -1,0 +1,50 @@
+# CD: deploy the bundle after a merge.
+#   merge into develop -> dev target  ([dev ...] ecom_daily_pipeline, test copy)
+#   merge into main    -> prod target (ecom_daily_pipeline, the job ADF runs)
+# Deploy uploads the notebooks and creates/updates the job. It does not run the job.
+name: CD - deploy bundle
+
+on:
+  push:
+    branches: [develop, main]
+  workflow_dispatch:   # adds a manual "Run workflow" button on the Actions tab
+
+# Never run two deploys of the same branch at the same time
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  deploy_dev:
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      BUNDLE_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install the Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Deploy to dev
+        run: databricks bundle deploy --target dev
+
+  deploy_prod:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      BUNDLE_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install the Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Deploy to prod
+        run: databricks bundle deploy --target prod
