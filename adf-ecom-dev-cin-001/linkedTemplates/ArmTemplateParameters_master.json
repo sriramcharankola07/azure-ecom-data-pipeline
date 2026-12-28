@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-ecom-dev-cin-001"
+		},
+		"tr_sales_file_arrived_properties_typeProperties_scope": {
+			"value": "/subscriptions/17d435bb-81e4-4c22-a432-d3fdea28050a/resourceGroups/rg-ecom-dev-cin-001/providers/Microsoft.Storage/storageAccounts/stecomdevcin001"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
