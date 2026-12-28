@@ -1,0 +1,30 @@
+# Bundle definition for the e-commerce medallion pipeline.
+# Describes WHAT to deploy (resources/*.yml) and WHERE (targets: dev, prod).
+bundle:
+  name: azure_ecom_data_pipeline
+
+# Every job definition lives in its own file under resources/.
+include:
+  - resources/*.yml
+
+variables:
+  # The value comes from GitHub Actions (secret ALERT_EMAIL -> BUNDLE_VAR_alert_email),
+  # so no personal email address is stored in the repository.
+  alert_email:
+    description: Email address that receives job failure and duration alerts.
+
+targets:
+  # dev: test copy of the job, deployed by GitHub Actions after a merge to develop.
+  # Development mode prefixes the job name with "[dev <deployer>]"
+  # and pauses its schedule, so it never runs on its own.
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405608954603102.2.azuredatabricks.net
+
+  # prod: the job ADF runs, deployed by GitHub Actions after a merge to main.
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405608954603102.2.azuredatabricks.net

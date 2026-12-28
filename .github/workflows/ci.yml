@@ -1,0 +1,30 @@
+# CI: check the bundle on every pull request into develop or main.
+# Nothing is changed in Databricks; the PR only gets a pass/fail result.
+name: CI - validate bundle
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      # Log in to Databricks as the service principal sp-ecom-cicd
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      # Fills ${var.alert_email} in the job YAML
+      BUNDLE_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install the Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Validate bundle for dev
+        run: databricks bundle validate --target dev
+
+      - name: Validate bundle for prod
+        run: databricks bundle validate --target prod
