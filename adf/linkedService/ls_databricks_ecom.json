@@ -1,0 +1,13 @@
+{
+	"name": "ls_databricks_ecom",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "AzureDatabricks",
+		"typeProperties": {
+			"domain": "https://adb-7405608954603102.2.azuredatabricks.net",
+			"authentication": "MSI",
+			"workspaceResourceId": "/subscriptions/17d435bb-81e4-4c22-a432-d3fdea28050a/resourceGroups/rg-ecom-dev-cin-001/providers/Microsoft.Databricks/workspaces/dbw-ecom-dev-cin-001"
+		}
+	}
+}
