@@ -8,24 +8,22 @@ include:
   - resources/*.yml
 
 variables:
+  # The value comes from GitHub Actions (secret ALERT_EMAIL -> BUNDLE_VAR_alert_email),
+  # so no personal email address is stored in the repository.
   alert_email:
     description: Email address that receives job failure and duration alerts.
 
 targets:
-  # dev: deployed by you from the workspace for testing.
-  # Development mode prefixes the job name with "[dev <your name>]"
+  # dev: test copy of the job, deployed by GitHub Actions after a merge to develop.
+  # Development mode prefixes the job name with "[dev <deployer>]"
   # and pauses its schedule, so it never runs on its own.
   dev:
     mode: development
     default: true
     workspace:
       host: https://adb-7405608954603102.2.azuredatabricks.net
-    variables:
-      alert_email: ${workspace.current_user.userName}
 
-  # prod: deployed only by GitHub Actions after a merge to main.
-  # The alert email is passed in by the pipeline (GitHub secret ALERT_EMAIL),
-  # so no personal address is stored in the repository.
+  # prod: the job ADF runs, deployed by GitHub Actions after a merge to main.
   prod:
     mode: production
     workspace:
