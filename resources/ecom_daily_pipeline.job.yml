@@ -119,3 +119,15 @@ resources:
               - metric: RUN_DURATION_SECONDS
                 op: GREATER_THAN
                 value: 600
+          
+        # Data quality: inspects silver + gold after they are built.
+        # HARD check fails -> task fails -> job fails -> alert email.
+        - task_key: dq_checks
+          depends_on:
+            - task_key: gold
+          notebook_task:
+            notebook_path: ../notebooks/quality/01_dq_checks.ipynb
+          environment_key: Default
+          # No retries: a failed quality check gives the same result if re-run.
+          max_retries: 0
+          timeout_seconds: 600
